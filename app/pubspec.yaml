@@ -1,0 +1,36 @@
+name: word_memory_app
+description: 英语单词记忆系统（艾宾浩斯按天复习）
+publish_to: 'none'
+version: 1.7.0+8
+
+environment:
+  # 依赖中 file_picker / flutter_tts 新版要求 Dart >= 3.5，这里放宽下限
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # 网络请求
+  dio: ^5.9.0
+  # 本地持久化（单词库、队列、学习进度）
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+  # 系统 TTS 发音
+  flutter_tts: ^4.2.3
+  # 本地文件选择（txt / csv 导入）
+  file_picker: ^10.3.3
+  # CSV 解析
+  csv: ^6.0.0
+  # 屏幕适配
+  flutter_screenutil: ^5.9.3
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

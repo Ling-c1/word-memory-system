@@ -1,0 +1,59 @@
+# ---------- Java / Maven ----------
+server/target/
+*.class
+*.jar
+*.war
+!server/.mvn/wrapper/maven-wrapper.jar
+
+# ---------- Node / Vue ----------
+admin-web/node_modules/
+admin-web/dist/
+admin-web/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Flutter ----------
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+# 正式签名证书：绝对不能提交，丢失后无法更新已上架应用
+app/android/keys/
+*.jks
+*.keystore
+app/ios/Pods/
+# pubspec.lock 需要提交，保证任何人打出的包依赖版本一致（上架包必须可复现）
+
+# ---------- IDE ----------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ---------- 系统 / 临时 ----------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# ---------- 敏感配置 ----------
+# 数据库密码、JWT 密钥请用环境变量，避免提交
+server/src/main/resources/application-local.yml
+# 本地运行的 jar 覆盖配置（含数据库密码）与 mysql 客户端凭据
+server/application.yml
+.my.cnf
+
+# Spring Boot 主配置（含数据库密码 / JWT 默认密钥），只提交 application.example.yml
+server/src/main/resources/application.yml
+
+# ---------- 本地工作区数据 ----------
+.workbuddy/
+
+# ---------- 构建产物（大文件，改用 Releases 发布） ----------
+dist/*.apk
+dist/*.aab

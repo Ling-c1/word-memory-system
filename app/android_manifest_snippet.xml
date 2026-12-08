@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  安卓清单权限片段
+  用法：flutter create --platforms=android . 生成 android 目录后，
+  把下面 <uses-permission> 与 <queries> 节点合并进 android/app/src/main/AndroidManifest.xml 的 <manifest> 根节点内。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 联网：同步词本与学习记录 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Android 11+ 需要声明 TTS 引擎可见性，否则 flutter_tts 找不到引擎 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <!--
+      Flutter 3.x 默认已开启明文 HTTP 的限制，本地调试连 http://192.168.x.x:8080 时
+      需要在 <application> 上加 android:usesCleartextTraffic="true"，
+      正式环境请使用 HTTPS 并去掉该属性。
+    -->
+</manifest>

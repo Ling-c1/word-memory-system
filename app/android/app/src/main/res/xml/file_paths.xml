@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【App 版本更新】FileProvider 可对外共享的路径。
+  Android 7.0+ 禁止把 file:// 交给其它应用，拉起系统安装器必须走 content://，
+  所以下载的 APK 必须放在下面声明的某个目录里。
+  Flutter 侧用 path_provider 的 getTemporaryDirectory()（= cache-path）
+  或 getApplicationSupportDirectory()（= files-path）保存安装包。
+-->
+<paths>
+    <cache-path name="cache_apk" path="." />
+    <files-path name="files_apk" path="." />
+    <external-cache-path name="ext_cache_apk" path="." />
+</paths>
